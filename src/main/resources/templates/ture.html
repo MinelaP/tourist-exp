@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Ture</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #006d77;
+            text-align: center;
+            color: white;
+            padding: 50px 20px;
+        }
+        header h1 { font-size: 2.8em; margin: 0; }
+        header p { font-size: 1.1em; margin-top: 10px; color: #ccece6; }
+        main { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        .destination {
+            margin-bottom: 40px;
+        }
+        .destination h2 { color: #006d77; margin-bottom: 15px; border-bottom: 2px solid #83c5be; padding-bottom: 5px; }
+        .tour {
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+        .tour p { margin: 5px 0; font-size: 0.95em; }
+        .back-link { text-align: center; margin: 30px 0; font-size: 1.1em; }
+        .back-link a { color: #ffd166; text-decoration: none; font-weight: bold; }
+        .back-link a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Sve ture</h1>
+    <p>Detaljan pregled svih dostupnih tura po destinacijama</p>
+</header>
+
+<main>
+    <div class="destination" th:each="d : ${destinations}">
+        <h2 th:text="${d.name}">Naziv destinacije</h2>
+        <div class="tour" th:each="t : ${d.tours}">
+            <p><strong>Naziv ture:</strong> <span th:text="${t.name}"></span></p>
+            <p><strong>Vodič:</strong> <span th:text="${t.guide}"></span></p>
+            <p><strong>Cijena:</strong> <span th:text="${t.price}"></span>€</p>
+            <p><strong>Trajanje:</strong> <span th:text="${t.duration}"></span></p>
+            <p>Ova tura pruža autentično iskustvo destinacije, kombinirajući kulturu, historiju i lokalne atrakcije.</p>
+        </div>
+    </div>
+</main>
+
+<div class="back-link">
+    <a href="/destinacije">⬅ Nazad na destinacije</a>
+</div>
+</body>
+</html>

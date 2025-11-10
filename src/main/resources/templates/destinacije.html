@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Destinacije</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #006d77;
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+        header h1 { font-size: 2.8em; margin: 0; }
+        header p { font-size: 1.1em; margin-top: 10px; color: #ccece6; }
+        main { max-width: 1200px; margin: 40px auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; padding: 0 20px; }
+        .card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .card h2 { color: #006d77; margin: 0 0 10px 0; font-size: 1.5em; }
+        .card p { color: #555; font-size: 0.95em; margin: 5px 0; }
+        .card a {
+            display: inline-block;
+            margin-top: 10px;
+            color: #ffd166;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .card a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Destinacije u BiH i regiji</h1>
+    <p>Istražite gradove i njihove atraktivne ture</p>
+</header>
+
+<main>
+    <div class="card" th:each="d : ${destinations}">
+        <h2 th:text="${d.name}">Naziv destinacije</h2>
+        <p><strong>Država:</strong> <span th:text="${d.country}"></span></p>
+        <p><strong>Opis:</strong> <span th:text="${d.description}"></span></p>
+        <p><strong>Ocjena:</strong> <span th:text="${d.rating}"></span> ⭐</p>
+        <a th:href="@{'/detalji_destinacije/' + ${d.id}}">Detalji i ture →</a>
+
+    </div>
+</main>
+</body>
+</html>

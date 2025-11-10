@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Novi vodič</title></head>
+<body>
+<h1>Dodaj novog vodiča</h1>
+<form th:action="@{/guides}" th:object="${guide}" method="post">
+    Ime: <input type="text" th:field="*{name}"/><br/>
+    Jezik: <input type="text" th:field="*{language}"/><br/>
+    Godine iskustva: <input type="number" th:field="*{experienceYears}"/><br/>
+    <button type="submit">Spremi</button>
+</form>
+</body>
+</html>

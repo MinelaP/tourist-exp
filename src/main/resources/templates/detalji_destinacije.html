@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Detalji destinacije</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            background-color: #006d77;
+            color: white;
+        }
+        header h1 { font-size: 2.8em; margin: 0; }
+        header p { font-size: 1.2em; margin-top: 10px; color: #d0f0f5; }
+
+        section {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        h2 { color: #004d4d; border-bottom: 2px solid #83c5be; padding-bottom: 5px; margin-top: 25px; }
+        p { margin: 10px 0; line-height: 1.6; }
+        ul { list-style: none; padding: 0; }
+        li { background-color: #e0f7f7; margin: 10px 0; padding: 15px 20px; border-radius: 10px; }
+        .back-link { text-align: center; margin-top: 30px; font-size: 1.2em; }
+        .back-link a { color: #ffd166; text-decoration: none; font-weight: bold; }
+        .back-link a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+<header>
+    <h1 th:text="${destination.name}">Naziv destinacije</h1>
+    <p th:text="${destination.country}">Država</p>
+</header>
+
+<section>
+    <h2>Opis destinacije</h2>
+    <p th:text="${destination.description}">Detaljan opis destinacije, uključujući kulturne i historijske atrakcije.</p>
+    <p><strong>Ocjena:</strong> <span th:text="${destination.rating}"></span> ⭐</p>
+
+    <h2>Dostupne ture</h2>
+    <ul>
+        <li th:each="t : ${destination.tours}">
+            <p><strong>Naziv ture:</strong> <span th:text="${t.name}"></span></p>
+            <p><strong>Vodič:</strong> <span th:text="${t.guide}"></span></p>
+            <p><strong>Trajanje:</strong> <span th:text="${t.duration}"></span> | <strong>Cijena:</strong> <span th:text="${t.price}"></span>€</p>
+            <p>Ova tura omogućava posjetiocima da dožive sve ključne atrakcije i kulturni duh destinacije.</p>
+        </li>
+    </ul>
+</section>
+
+<div class="back-link">
+    <a href="/destinacije">⬅ Nazad na destinacije</a>
+</div>
+
+</body>
+</html>

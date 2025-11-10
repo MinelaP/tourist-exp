@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Vodiči</title></head>
+<body>
+<h1>Lista vodiča</h1>
+<a href="/guides/new">Dodaj novog vodiča</a>
+<table border="1">
+    <tr><th>ID</th><th>Ime</th><th>Jezik</th><th>Iskustvo</th><th>Uredi</th></tr>
+    <tr th:each="g : ${guides}">
+        <td th:text="${g.id}"></td>
+        <td th:text="${g.name}"></td>
+        <td th:text="${g.language}"></td>
+        <td th:text="${g.experienceYears}"></td>
+        <td><a th:href="@{'/guides/edit/' + ${g.id}}">Uredi</a></td>
+    </tr>
+</table>
+</body>
+</html>
